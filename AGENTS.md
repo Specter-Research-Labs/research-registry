@@ -1,5 +1,5 @@
 # Agent Guidelines for Specter Labs
-This public repository holds research experiments and supporting materials for studying platonic patterns in computational systems. We aim for clarity, reproducibility, and elegant minimalism, and we want to be SOTA down to the details.
+This public repository holds research experiments and supporting materials for studying platonic patterns in computational systems. We aim for clarity, reproducibility, and elegant minimalism.
 
 # Scope
 - Dossiers and addenda are the primary unit of research work, together with the experiments, analyses, diagnostics, visualization, and tooling that directly support their research questions.
@@ -28,7 +28,6 @@ This public repository holds research experiments and supporting materials for s
 - Durable data goes under `SPECTER_LOG_ROOT` and `SPECTER_ARTIFACT_ROOT`, or dossier-local paths if unset. Transient scratch and cache go under `SPECTER_RUNTIME_ROOT`, or repo-local `tmp/` or tool-local `TMPDIR` if unset.
 
 # Documentation
-- Be precise and actionable, with no fluff.
 - Markdown documentation lives in `dossiers/*/docs/` or `addenda/*/docs/`, which feed the public website Cabinet. Exceptions: root repo files such as `README.md` and `LICENSING.md`, per-project `README.md` entry points, public sources under `site/blog/*/index.md` and `site/research-notes/*/index.md`, and maintainer docs under `ops/docs/`.
 - Internal maintenance guides and operational notes go in `ops/docs/`, linked from `ops/README.md`, never in published research docs or `site/`.
 

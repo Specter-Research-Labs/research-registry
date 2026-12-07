@@ -161,6 +161,11 @@ fn build_from_projection(
             ],
         },
         PageRegion {
+            template_path: "site/templates/about/index.html".into(),
+            output_path: "site/about/index.html".into(),
+            regions: vec![],
+        },
+        PageRegion {
             template_path: "site/templates/404.html".into(),
             output_path: "site/404.html".into(),
             regions: vec![],

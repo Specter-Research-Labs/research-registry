@@ -1081,6 +1081,10 @@ fn add_site_output_subgraph(
         }
     }
 
+    let about_template_id = ensure_source_file_node(builder, "site/templates/about/index.html");
+    let about_id = upsert_site_output(builder, "site/about/index.html", "about_page");
+    add_output_dependencies(builder, &about_id, [about_template_id]);
+
     let sitemap_template_id = ensure_source_file_node(builder, "site/templates/sitemap/index.html");
     let sitemap_id = upsert_site_output(builder, "site/sitemap/index.html", "sitemap");
     add_output_dependencies(

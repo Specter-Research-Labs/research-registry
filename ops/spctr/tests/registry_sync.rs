@@ -12,12 +12,17 @@ fn minimal_shell(root: &Utf8Path) {
     write(
         root,
         "site/templates/publication-header.html",
-        "<header class=\"publication-header\"><nav><a href=\"/dossiers/\">Research</a><a href=\"/blog/\">Writing</a><a href=\"/addenda/\">Addenda</a><a href=\"/cabinet/\">Cabinet</a></nav></header>\n",
+        "<header class=\"publication-header\"><nav><a href=\"/dossiers/\">Research</a><a href=\"/blog/\">Writing</a><a href=\"/addenda/\">Addenda</a><a href=\"/about/\">About</a></nav></header>\n",
     );
     write(
         root,
         "site/templates/publication-footer.html",
         "<footer class=\"publication-footer\"></footer>\n",
+    );
+    write(
+        root,
+        "site/templates/about/index.html",
+        "<html><body>\n<!-- GENERATED:SITE_HEADER START -->\n<!-- GENERATED:SITE_HEADER END -->\n<!-- GENERATED:SITE_FOOTER START -->\n<!-- GENERATED:SITE_FOOTER END -->\n</body></html>\n",
     );
     write(
         root,
