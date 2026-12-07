@@ -83,7 +83,7 @@
         "sha256": "8ad58fa94787c16e709289ff2af707971fc700d91c5fe760c87246ce29111f58"
       }
     ],
-    "sourceHref": "https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/design-tokens/web.toml"
+    "sourceHref": "/assets/addenda-specimens/design-tokens.svg?v=20261017-clean"
   },
   "typst-field-manual": {
     "src": "/assets/addenda-specimens/typst-field-manual.svg?v=20261017-clean",
@@ -101,7 +101,7 @@
         "sha256": "a5111244d2c4f9cfa085fc41cd413b955d1ff6f87b935d5680e04a3fe3496765"
       }
     ],
-    "sourceHref": "https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/typst-field-manual/paper-example.typ"
+    "sourceHref": "/assets/addenda-specimens/typst-field-manual.svg?v=20261017-clean"
   },
   "lean-corpus-extractor": {
     "src": "/assets/addenda-specimens/lean-corpus-extractor.svg?v=20261017-clean",
@@ -129,7 +129,7 @@
         "sha256": "4f7eaa879768253e3eb8d1f102670a60781bfcc91a166b8ee3f895baa24e3391"
       }
     ],
-    "sourceHref": "https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/lean-sorry-dataset/tests/fixtures/index.min.jsonl"
+    "sourceHref": "/assets/addenda-specimens/lean-sorry-dataset.svg?v=20261017-clean"
   },
   "lean-tactic-representation": {
     "src": "/assets/addenda-specimens/lean-tactic-representation.svg?v=20261017-clean",
@@ -147,8 +147,7 @@
         "sha256": "ef67074d50e459af10c387a50ee6f787c12997ac437561dcf0692afdb108f7dd"
       }
     ],
-    "sourceHref": "https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/lean-tactic-representation/examples/catalog.py",
-    "dataHref": "/assets/addenda-specimens/tactic-example.json"
+    "sourceHref": "/assets/addenda-specimens/lean-tactic-representation.svg?v=20261017-clean"
   },
   "lean-mcts-learning": {
     "src": "/assets/addenda-specimens/lean-mcts-learning.svg?v=20261017-clean",
@@ -166,7 +165,7 @@
         "sha256": "67a9e8de158499b3fc1c1c5a324f0746baeb75496f16733b40df6eabbe8aa25b"
       }
     ],
-    "sourceHref": "https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/lean-mcts-learning/data/tactic_sft.py"
+    "sourceHref": "/assets/addenda-specimens/lean-mcts-learning.svg?v=20261017-clean"
   },
   "lean-sorry-repos-benchmark": {
     "src": "/assets/addenda-specimens/lean-sorry-repos-benchmark.svg?v=20261017-proof",
@@ -184,8 +183,7 @@
         "sha256": "d29a9c2801a82704c3b9fa6fb39434138c13b5e061d48d65c1f826671ea6aa77"
       }
     ],
-    "sourceHref": "https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/lean-sorry-repos-benchmark/lean_sorry_repos_benchmark/verification.py",
-    "dataHref": "/assets/addenda-specimens/proof-demo.json"
+    "sourceHref": "/assets/addenda-specimens/lean-sorry-repos-benchmark.svg?v=20261017-proof"
   },
   "tinygrad-benchmarks": {
     "src": "/assets/addenda-specimens/tinygrad-benchmarks.svg?v=20261017-evaluation",

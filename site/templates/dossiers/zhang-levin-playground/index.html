@@ -14,10 +14,10 @@
         <link rel="stylesheet" href="../../style.css" />
         <style>
             :root {
-                --zl-ink: #15171a;
-                --zl-muted: #616873;
-                --zl-rule: #d8dde6;
-                --zl-paper: #ffffff;
+                --zl-ink: var(--sl-color-ink, #20212b);
+                --zl-muted: var(--sl-color-muted, #62616a);
+                --zl-rule: var(--sl-color-rule, #20212b33);
+                --zl-paper: var(--sl-color-paper, #f8f4ea);
                 --zl-mono: "Berkeley Mono", "SFMono-Regular", Menlo, Consolas, monospace;
             }
 
@@ -257,32 +257,10 @@
 <!-- GENERATED:DOSSIER_HUB_REPORT START -->
 <!-- GENERATED:DOSSIER_HUB_REPORT END -->
 
-                    <h2 class="story-heading">Cells cluster when they move at different times</h2>
+                    <h2 class="story-heading">Waiting makes the islands</h2>
                     <p>
-                        The highest point of a noisy clustering curve sits above
-                        the random-mixing level even when both halves of the
-                        array run the same rule, so we score each run against
-                        its own sequence of arrangements with the type labels
-                        shuffled across cells, and report the excess over that
-                        null. Pairs that contain Insertion cluster above it.
-                        Insertion's wait holds each of its cells back until
-                        everything to its left is in order, so the late bursts
-                        of swaps involve mostly Insertion cells, and those
-                        cells end up next to each other without attraction,
-                        type-aware signals or any coordination. Zhang and
-                        colleagues suggested that cells running the more
-                        efficient rule settle first and the others catch up,
-                        but the timing comes from the wait and not from how
-                        much work a rule does. Removing the wait from
-                        Insertion returns clustering to the null, where
-                        mixtures of neighbor-swapping rules that never wait,
-                        such as Bubble and Gnome, also sit. Bubble mixed with
-                        Selection clusters by another route: with almost no
-                        difference in timing it reaches +0.073 over the null at
-                        100 cells, because Selection cells claim the left end of
-                        the row first and gather there as a front.
+                        Insertion holds each of its cells back until the cells to its left are sorted, so Bubble and Insertion do their moving at different times. The paired replay below starts from the same array with and without that wait; without it, clustering drops back to shuffled-label chance.
                     </p>
-                    <p>The paired replay below starts from the same array with and without the wait, so the two runs differ only in when the second type is allowed to move.</p>
 
                     <figure class="zl-figure" id="zl-cluster-fig">
                         <div class="zl-fig-head">
@@ -343,71 +321,12 @@
                         </div>
                     </figure>
 
-                    <h2 class="story-heading">Move the waiting rule, and clustering follows</h2>
+                    <h2 class="story-heading">Sorting past frozen cells</h2>
                     <p>
-                        We gave clones of Bubble and Gnome Insertion's wait and
-                        left their swap rules unchanged, which separates the
-                        wait from the rest of the rule. Across 30 trials per
-                        pair the delayed clones cluster as far above the null
-                        as native Insertion does (+0.064 and +0.052 against
-                        +0.061), while the same clones without the wait sit at
-                        the null, as Insertion does without its wait. A permutation test
-                        clears the 1-in-20 level in only 6 of 30 single runs of
-                        each waiting pair, so the transfer shows in the average
-                        over many runs and mostly not in any one run. The wait
-                        does not need to see far: a cell that waits only for the
-                        nearest dozen cells to its left to be in order clusters
-                        as strongly as one that waits for the whole prefix.
+                        In the replay below, three frozen cells never start a swap while active neighbours can still move them; watch the error trace temporarily rise before recovering. The full report,
+                        <a href="/dossiers/zhang-levin-playground/corrected-clustering/">Cells that wait their turn form islands in self-sorting arrays</a>,
+                        tests the graded wait, Selection's spatial front, lasting islands with repeated values, and lock-free frozen-cell sorting.
                     </p>
-                    <figure class="zl-figure" id="zl-gate-fig">
-                        <div class="zl-fig-head">
-                            <span class="zl-fig-name">Figure B &middot; The wait, not the rule</span>
-                            <span class="zl-fig-meta">peak clustering above the label-shuffle null &middot; s = timing separation &middot; 30 trials per pair</span>
-                        </div>
-                        <div class="zl-legend">
-                            <span class="zl-key"><span class="zl-swatch" style="background:#ffffff"></span>no wait</span>
-                            <span class="zl-key"><span class="zl-swatch" style="background:#15171a"></span>Insertion-style wait (native or transplanted)</span>
-                        </div>
-                        <div class="zl-stage">
-                            <svg id="zl-gate-svg" role="img"
-                                aria-label="Bar chart of peak clustering above the label-shuffle null across six paired conditions. The three waiting pairs sit near +0.05 to +0.06; the three pairs without a wait sit near zero.">
-                            </svg>
-                        </div>
-                    </figure>
-
-                    <h2 class="story-heading">Getting past a cell that cannot move</h2>
-                    <p>
-                        A frozen cell never starts a swap. When its neighbors
-                        cannot move it either, the rules alone decide which
-                        sorts can finish. Neighbor-swapping rules cannot carry a
-                        value across a frozen cell, so they stop with each
-                        segment sorted, and a long-range Selection cell that
-                        keeps pointing at a frozen target waits forever. Of four
-                        Selection variants that cross long-range or
-                        neighbor-only swaps with rerouting or waiting at a
-                        frozen target, only long-range rerouting reaches the
-                        sorted state. Traditional sorts given the same
-                        skip-the-frozen-cell rerouting agree with the cell
-                        versions in every paired trial, so the cell-view
-                        advantage in the original comparison most likely came
-                        from traditional baselines without that rerouting, and
-                        the ability worth studying is the rerouting rule
-                        itself.
-                    </p>
-                    <p>
-                        Every cell thread waits on one shared lock, so the
-                        threaded implementation is a random scheduler that runs
-                        one cell at a time. With frozen cells running no
-                        thread, as in the original code, threaded and
-                        sequential schedules of the same cells reach the same
-                        outcomes with the same work (ratios between 0.97 and
-                        1.02). Without the lock, in a simulation where cells act
-                        on stale views of their neighbours and writes can
-                        collide, long-range rerouting still sorts past frozen
-                        cells, at about twice the writes, while the other
-                        variants still fail.
-                    </p>
-                    <p>In the replay below three cells cannot start a swap, but their neighbors can move them. Watch the error trace: the array sometimes becomes less ordered before recovering. Across 50 trials every run contained at least one such dip. We have not yet compared these dips with a random walk at the same number of swaps, or tested whether they become more frequent as more cells are frozen, which is how Zhang and colleagues argue that they are more than noise.</p>
                     <figure class="zl-figure" id="zl-dip-fig">
                         <div class="zl-fig-head">
                             <span class="zl-fig-name">Figure C &middot; Dip replay</span>
@@ -452,34 +371,6 @@
                             </div>
                         </div>
                     </figure>
-                    <p>
-                        The <a href="/cabinet/k-semantics-reference/k-equations/">K-computation framework</a> of Chis-Ciure and Levin
-                        gives a worked example with explicit operators,
-                        constraints and costs. Our reachable-state proposal
-                        null makes K depend mostly on the size of the reachable
-                        state space. For long-range rerouting K sits 1.7 to 2.0
-                        units below the base-10 logarithm of the number of
-                        arrangements of the active cells at every frozen count,
-                        and about 2.6 below it for the neighbor-only variants
-                        without frozen cells, so its decline with frozen count
-                        and the failure modes it separates restate the
-                        reachability result.
-                    </p>
-                    <p>
-                        The full write-up,
-                        <a href="/dossiers/zhang-levin-playground/corrected-clustering/">Cells that wait their turn form islands in self-sorting arrays</a>,
-                        repeats the original duplicate-value experiment at 100
-                        cells, where clustering outlasts the sort only when one
-                        kind of cell keeps overtaking cells of equal value in one
-                        direction. That needs no efficient rule: Insertion with a
-                        neighbor-only Selection takes 3,912 swaps per run against
-                        1,187 with the original Selection and leaves larger
-                        lasting islands. The write-up traces every number to its
-                        result file. We have not yet revisited
-                        the opposite-direction chimeras, the three-type
-                        mixture, the comparison of cell-based with traditional sorting, or the rise of dips
-                        with frozen count.
-                    </p>
                 </section>
 
                 <!-- GENERATED:DOSSIER_HUB_FOOTER START -->
@@ -1083,94 +974,6 @@
 
                     render(0);
                     autoplayWhenVisible(makePlayer(fig, pair.ins.states.length, 40, render));
-                })();
-
-                // ----------------------------------------------------------
-                // Figure B: static aggregate, the gate and not the rule
-                // ----------------------------------------------------------
-                (function buildGateFigure() {
-                    const svg = document.getElementById("zl-gate-svg");
-                    // paper/results/exp27_timing_interventions_aggregate.json (seeds 40-42,
-                    // 10 trials each, 50 cells): excess_max_mean and temporal_separation_mean.
-                    const groups = [
-                        {
-                            label: "Bubble family",
-                            bars: [
-                                { name: "Bubble copy", dc: 0.017, s: 0.024, gate: false },
-                                { name: "Bubble with wait", dc: 0.064, s: 0.114, gate: true },
-                            ],
-                        },
-                        {
-                            label: "Gnome family",
-                            bars: [
-                                { name: "Gnome copy", dc: 0.006, s: 0.025, gate: false },
-                                { name: "Gnome with wait", dc: 0.052, s: 0.107, gate: true },
-                            ],
-                        },
-                        {
-                            label: "Native Insertion",
-                            bars: [
-                                { name: "Insertion, no wait", dc: 0.001, s: 0.025, gate: false },
-                                { name: "Insertion", dc: 0.061, s: 0.103, gate: true },
-                            ],
-                        },
-                    ];
-                    const W = renderedWidth(svg);
-                    const narrow = W < 560;
-                    const valueW = 140;
-                    const barL = narrow ? 0 : 150;
-                    const barR = W - valueW;
-                    const xMax = 0.08;
-                    const xPos = (v) => barL + (v / xMax) * (barR - barL);
-                    const barH = 14;
-                    const rowH = narrow ? 38 : 24;
-                    const groupHead = 22;
-                    const groupGap = 14;
-                    const axisY = 14;
-                    const top = axisY + 14;
-                    const H = top + groups.length * (groupHead + 2 * rowH + groupGap);
-                    setViewBox(svg, W, H);
-
-                    const ticks = narrow ? [0, 0.04, 0.08] : [0, 0.02, 0.04, 0.06, 0.08];
-                    ticks.forEach((v) => {
-                        el("text", { x: xPos(v), y: axisY, class: "zl-chart-label-sm", "text-anchor": v === 0 && barL === 0 ? "start" : "middle" }, svg)
-                            .textContent = v.toFixed(2);
-                    });
-
-                    let y = top;
-                    groups.forEach((group) => {
-                        el("text", { x: 0, y: y + 12, class: "zl-chart-label", fill: INK }, svg).textContent = group.label;
-                        y += groupHead;
-                        group.bars.forEach((bar) => {
-                            const barTop = narrow ? y + 18 : y + 4;
-                            ticks.forEach((v) => {
-                                el("line", {
-                                    x1: xPos(v), y1: barTop - 3, x2: xPos(v), y2: barTop + barH + 3,
-                                    stroke: v === 0 ? INK : "#e4e8ef", "stroke-width": 1,
-                                }, svg);
-                            });
-                            el("text", {
-                                x: narrow ? 0 : 12,
-                                y: narrow ? y + 12 : barTop + 11,
-                                class: "zl-chart-label-sm",
-                            }, svg).textContent = bar.name;
-                            const rect = el("rect", {
-                                x: xPos(0),
-                                y: barTop,
-                                width: Math.max(1, xPos(bar.dc) - xPos(0)),
-                                height: barH,
-                                fill: bar.gate ? INK : "#ffffff",
-                            }, svg);
-                            if (!bar.gate) {
-                                rect.setAttribute("stroke", INK);
-                                rect.setAttribute("stroke-width", "1");
-                            }
-                            el("text", { x: xPos(bar.dc) + 6, y: barTop + 11, class: "zl-chart-label", fill: INK }, svg)
-                                .textContent = "+" + bar.dc.toFixed(3) + " · s " + bar.s.toFixed(3);
-                            y += rowH;
-                        });
-                        y += groupGap;
-                    });
                 })();
 
                 // ----------------------------------------------------------
