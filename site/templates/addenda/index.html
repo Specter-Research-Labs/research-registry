@@ -27,37 +27,37 @@
                     <div class="addenda-showcases">
                         <article class="addendum-feature" id="poly-morphogenesis">
                             <figure>
-                                <a href="https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/poly-morphogenesis/docs/diagrams/rd_styled.dot"><img src="/assets/addenda-specimens/poly-morphogenesis.svg?v=20261017-clean" width="1000" height="600" alt="The actual Catlab wiring diagram for the ten-cell reaction–diffusion phase"></a>
+                                <a href="/assets/addenda-specimens/poly-morphogenesis.svg?v=20261017-clean"><img src="/assets/addenda-specimens/poly-morphogenesis.svg?v=20261017-clean" width="1000" height="600" alt="The actual Catlab wiring diagram for the ten-cell reaction–diffusion phase"></a>
                             </figure>
                             <span class="addendum-series">A-013 / Poly Morphogenesis</span>
-                            <h2><a href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/poly-morphogenesis">A pattern that feeds back on itself</a></h2>
-                            <p>A reaction–diffusion pattern, a gene network that counts its peaks, and the feedback between them form one controller. The diagram is the wiring the code exports through Catlab.</p>
-                            <p class="specimen-context">The comparison of wirings runs today. The later numerical sweep has not been reproduced yet, and the injury and repair experiments are still proposals.</p>
-                            <a class="addendum-open" href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/poly-morphogenesis#current-result">Explore the controller →</a>
+                            <h2><a href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/poly-morphogenesis">Composing a reaction–diffusion controller in Julia</a></h2>
+                            <p>A Julia reimplementation of the BITSEY model that splits each cycle into three explicit phases: reaction–diffusion settling, gene-network reset, and peak-counting readout. The diagram is the ten-cell reaction–diffusion wiring exported by Catlab.</p>
+                            <p class="specimen-context">The phase composition and severed-chain wiring tests run today; the later 2D numerical sweep has not been reproduced yet.</p>
+                            <a class="addendum-open" href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/poly-morphogenesis#current-result">Repository and tests →</a>
                         </article>
                         <article class="addendum-feature" id="k-semantics-reference">
                             <figure>
-                                <a href="/assets/addenda-specimens/k-grid.json"><img src="/assets/addenda-specimens/k-semantics-reference.svg?v=20261017-clean" width="1000" height="600" alt="Two source-generated paths on a seven-by-seven grid: random walk and shortest-path policy"></a>
+                                <a href="/cabinet/k-semantics-reference/k-equations/"><img src="/assets/addenda-specimens/k-semantics-reference.svg?v=20261017-clean" width="1000" height="600" alt="Two source-generated paths on a seven-by-seven grid: random walk and shortest-path policy"></a>
                             </figure>
                             <span class="addendum-series">A-009 / K Semantics Reference</span>
-                            <h2><a href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/k-semantics-reference">How much search does a policy save?</a></h2>
-                            <p>The start, goal, legal moves, and cost unit stay fixed. A blind walk and a shortest-path policy take different routes through the same problem.</p>
-                            <p class="specimen-context">The paths are two seeded replays. K = log₁₀(τ_blind/τ_agent) comes from a separate exact calculation that caps each walk at 500 steps, so its value of 1.22, about 16.6 times less expected cost, is a lower bound for this grid.</p>
-                            <a class="addendum-open" href="https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/k-semantics-reference/demos/grid.py">Explore the executable comparison →</a>
+                            <h2><a href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/k-semantics-reference">Measuring search savings against a blind walk</a></h2>
+                            <p>Reference implementation of K = log₁₀(τ_blind/τ_agent), which scores a policy by how many orders of magnitude fewer steps it needs than a blind random walk on the same state space, move set, and step cost.</p>
+                            <p class="specimen-context">On this 7×7 grid, the shortest-path policy takes at least 16.6× less expected cost than a random walk capped at 500 steps (K ≥ 1.22).</p>
+                            <a class="addendum-open" href="/cabinet/k-semantics-reference/k-equations/">Read the K reference →</a>
                         </article>
                     </div>
                     <article class="equational-feature" id="equational-theories-distillation">
                         <div class="equational-heading">
                             <span class="addendum-series">A-010 / Equational Theories Distillation</span>
-                            <h2><a href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/equational-theories-distillation">A countermodel you can inspect</a></h2>
-                            <p>We condensed the known implications among 4,694 equational laws into a short sheet a model can use offline. Small operation tables give explicit counterexamples when one law does not imply another, and rules keyed to the starting law prove some of the cases where it does.</p>
+                            <h2><a href="https://github.com/Specter-Research-Labs/research-registry/tree/main/addenda/equational-theories-distillation">Offline implication sheet for 4,694 equational laws</a></h2>
+                            <p>We distilled the known implications among 4,694 equational laws over magmas into a sub-10 KB plain-text sheet a model can use offline. Small Cayley tables give explicit counterexamples when one law does not imply another, and rewrite rules keyed to the starting law prove cases where it does.</p>
                         </div>
                         <div class="equational-specimens">
                             <figure>
-                                <a href="https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/equational-theories-distillation/small_models.py"><img src="/assets/addenda-specimens/equational-theories-distillation.svg?v=20261017-clean" width="1000" height="600" loading="lazy" alt="XOR’s two-element Cayley table: commutativity holds, while idempotence fails at one"></a>
+                                <a href="/assets/addenda-specimens/equational-theories-distillation.svg?v=20261017-clean"><img src="/assets/addenda-specimens/equational-theories-distillation.svg?v=20261017-clean" width="1000" height="600" loading="lazy" alt="XOR’s two-element Cayley table: commutativity holds, while idempotence fails at one"></a>
                             </figure>
                             <figure>
-                                <a href="https://github.com/Specter-Research-Labs/research-registry/blob/main/addenda/equational-theories-distillation/docs/cheatsheet-v0.txt"><img src="/assets/addenda-specimens/equational-sheet.svg?v=20261017-clean" width="1000" height="600" loading="lazy" alt="An exact kernel rule excerpted from the shipped equational decision sheet"></a>
+                                <a href="/assets/addenda-specimens/equational-sheet.svg?v=20261017-clean"><img src="/assets/addenda-specimens/equational-sheet.svg?v=20261017-clean" width="1000" height="600" loading="lazy" alt="An exact kernel rule excerpted from the shipped equational decision sheet"></a>
                             </figure>
                         </div>
                     </article>

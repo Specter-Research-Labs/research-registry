@@ -217,11 +217,12 @@
       }
     },
     "D-003": {
-      "next_counter": 27,
+      "next_counter": 28,
       "entries": {
         "README": "D-003.001",
         "configs/README": "D-003.022",
         "contracts/ArtifactLayout": "D-003.002",
+        "contracts/CapacityPilotDesign": "D-003.027",
         "contracts/ComparativeMorphospace": "D-003.023",
         "contracts/CompendiumSchema": "D-003.003",
         "contracts/EcologyCLI": "D-003.004",

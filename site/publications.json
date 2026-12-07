@@ -1,11 +1,11 @@
 {
   "anatomical-compiler": {
-    "revision": "006",
+    "revision": "007",
     "path": "/dossiers/lenia-swarm/anatomical-compiler/",
     "card_image": "/assets/home/orbium-native-600.webp"
   },
   "zhang-sorting-followup": {
-    "revision": "009",
+    "revision": "010",
     "path": "/dossiers/zhang-levin-playground/corrected-clustering/"
   }
 }

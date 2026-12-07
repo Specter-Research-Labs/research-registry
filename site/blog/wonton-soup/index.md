@@ -12,7 +12,7 @@ card_image: /assets/wonton-soup/proof-routes.svg
 
 # Proof search with a missing tactic
 
-In one Wonton search the prover proved a theorem with `contrapose!`, and when we blocked that tactic it still got there, this time through `intro` and `exact`. It is a small detour, but it is the question we built Wonton to ask: if a theorem admits several proofs, how many of them can a given prover actually reach once the route it normally takes is closed?
+In one Wonton search the prover closed a theorem with `contrapose!`, and when we blocked that tactic it got there anyway, assuming the premise and deriving a contradiction with `intro` and `exact`. Wonton is built to ask how many of a theorem's proofs a given prover can reach once its usual route is closed.
 
 Counting proofs does not answer that, because visibly different proofs can lean on the same tactic, and losing that tactic closes all of them at once. So we record the attempted tactics and intermediate goals, block one tactic the successful search used, and give the prover the same budget again, which shows where the alternatives come from and where they run out. Some searches recover, some fail, and occasionally the block helps by taking an unproductive branch out of the search.
 
@@ -47,7 +47,7 @@ At each unfinished goal the prover proposes tactics, and each attempt fails, ope
     },
     "wild_path":["contrapose! hnq","exact h hnq"],
     "intervention_path":["intro hP","exact hnq (h hP)"],
-    "caption":"With contrapose! blocked, the prover argues forward with intro and exact.",
+    "caption":"With contrapose! blocked, the prover assumes P and derives a contradiction directly (intro, then exact).",
     "lightbox":false
   },
   {
@@ -124,9 +124,7 @@ We had fixed the search seed, but the model server still sampled new tactic sugg
 
 ## When removing a move helps
 
-Blocking a tactic can help when it cuts off a branch the prover would otherwise spend its budget on, leaving more attempts for a route that works. The restricted search may then reach a theorem the original missed, or reach it sooner, and the trace shows where the saved attempts went.
-
-To size that saving against a blind policy we use $K = \log_{10}(\tau_{blind}/\tau_{agent})$, the saving in orders of magnitude when both policies face the same moves, constraints, goal, horizon and cost units. Those choices define the number, so changing them changes what it tells us; the [K reference](/cabinet/k-semantics-reference/k-equations/) works through them, and the [analysis reference](/cabinet/wonton-soup/concepts/analysis-metrics/) describes the measurements Wonton stores.
+Blocking a tactic can help when it cuts off a branch the prover would otherwise spend its budget on, leaving more attempts for a route that works. The restricted search may then reach a theorem the original missed, or reach it sooner, and the trace shows where the saved attempts went. The [analysis reference](/cabinet/wonton-soup/concepts/analysis-metrics/) describes the measurements Wonton stores for comparing those runs.
 
 ## What can travel between systems?
 

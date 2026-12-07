@@ -2,7 +2,7 @@ version = 1
 license = "Mixed: PolyForm-Noncommercial-1.0.0 (code), CC-BY-NC-4.0 (docs)"
 title = "Lean Tactic Representation"
 series = "A-004"
-summary = "A research plan and a small interpreter for writing Lean tactics as parts that combine and convert back without loss."
+summary = "A specification and small interpreter representing Lean tactics as composable terms that round-trip to Lean syntax."
 status = "concept"
 
 [site]

@@ -385,6 +385,9 @@ fn collect_index_html_recursive_skip_root(
     for entry in entries {
         let path = entry.path();
         if path.is_dir() {
+            if path.file_name().and_then(|n| n.to_str()) == Some("node_modules") {
+                continue;
+            }
             let relative = path
                 .strip_prefix(site_root)
                 .unwrap()

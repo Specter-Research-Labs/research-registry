@@ -211,7 +211,7 @@ body[data-publication=report] .report-kicker {
 /* Method reports share the publication typography on a lighter reading surface. */
 
 body.report-format-method[data-publication=report] {
-  --publication-paper: #f8f4ea;
+  --publication-paper: var(--sl-color-paper);
   --report-ink: var(--publication-ink);
   --report-accent: var(--publication-primary);
   --report-accent-soft: color-mix(in srgb, var(--publication-primary) 10%, var(--publication-paper));
