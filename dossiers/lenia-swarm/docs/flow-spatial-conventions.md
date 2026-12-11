@@ -1,5 +1,5 @@
 ---
-summary: "How the Flow Lenia integrator orders array axes and signs its Sobel gradient, the transport bugs earlier runs carried, how the MLX, Metal and C backends implement one step, and the tests that pin each against the reference."
+summary: "Flow Lenia axis order, Sobel gradient signs, earlier transport bugs, and how the MLX, Metal, and C backends pin one step against the reference."
 ---
 
 # Flow coordinates and the reference regression

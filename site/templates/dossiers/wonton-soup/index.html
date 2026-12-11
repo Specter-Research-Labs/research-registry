@@ -234,6 +234,29 @@
                 font-weight: 900;
             }
 
+            .ws-presentation {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 14px 20px;
+            }
+
+            .ws-presentation-logo {
+                display: block;
+                height: 30px;
+                width: auto;
+                opacity: 0.88;
+            }
+
+            .ws-presentation-copy {
+                margin: 0;
+                font-family: var(--ws-serif);
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--ws-ink);
+                max-width: 68ch;
+            }
+
             @media (max-width: 1120px) {
                 .ws-hero,
                 .ws-split {
@@ -296,6 +319,17 @@
 
 
 
+
+                <section class="ws-section" id="presentation" aria-label="Conference presentation">
+                    <div class="ws-presentation">
+                        <a href="https://www.neuromonster.org" target="_blank" rel="noopener" aria-label="neuroMONSTER 2026 (Thinking About Thinking)">
+                            <img class="ws-presentation-logo" src="../../assets/neuromonster-that-logo.png" alt="Thinking About Thinking" loading="lazy" />
+                        </a>
+                        <p class="ws-presentation-copy">
+                            Presented at <a href="https://www.neuromonster.org" target="_blank" rel="noopener">neuroMONSTER 2026</a> (7th International Conference on the Mathematics of Neuroscience and AI, Artificial Intelligence track), Villa Wolkonsky, Rome, June 2026.
+                        </p>
+                    </div>
+                </section>
 
                 <section class="ws-section" id="sources">
                     <ul class="ws-source-list">

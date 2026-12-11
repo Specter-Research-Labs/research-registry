@@ -16,15 +16,17 @@ pub enum Section {
     Writing,
     Addenda,
     Cabinet,
+    About,
 }
 
 impl Section {
-    fn href(self) -> &'static str {
+    fn href(self) -> Option<&'static str> {
         match self {
-            Section::Research => "/dossiers/",
-            Section::Writing => "/blog/",
-            Section::Addenda => "/addenda/",
-            Section::Cabinet => "/cabinet/",
+            Section::Research => Some("/dossiers/"),
+            Section::Writing => Some("/blog/"),
+            Section::Addenda => Some("/addenda/"),
+            Section::Cabinet => None,
+            Section::About => Some("/about/"),
         }
     }
 
@@ -34,6 +36,7 @@ impl Section {
             Section::Writing => "Writing",
             Section::Addenda => "Addenda",
             Section::Cabinet => "Cabinet",
+            Section::About => "About",
         }
     }
 }
@@ -46,6 +49,7 @@ pub fn nav_section(relative: &str) -> Option<Section> {
         "blog" | "research-notes" => Some(Section::Writing),
         "addenda" => Some(Section::Addenda),
         "cabinet" => Some(Section::Cabinet),
+        "about" => Some(Section::About),
         _ => None,
     }
 }
@@ -62,16 +66,16 @@ pub fn section_for_page(relative: &str) -> Result<Option<Section>> {
 
 pub fn header(repo_root: &Utf8Path, section: Option<Section>) -> Result<String> {
     let markup = read(repo_root, HEADER)?;
-    let Some(section) = section else {
+    let Some(href) = section.and_then(Section::href) else {
         return Ok(markup);
     };
-    let link = format!("<a href=\"{}\">", section.href());
+    let link = format!("<a href=\"{href}\">");
     if markup.matches(&link).count() != 1 {
         bail!("{HEADER}: expected exactly one navigation link {link}");
     }
     Ok(markup.replacen(
         &link,
-        &format!("<a href=\"{}\" aria-current=\"page\">", section.href()),
+        &format!("<a href=\"{href}\" aria-current=\"page\">"),
         1,
     ))
 }
@@ -106,15 +110,20 @@ mod tests {
             section_for_page("research-notes/x/index.html").unwrap(),
             Some(Section::Writing)
         );
+        assert_eq!(
+            section_for_page("about/index.html").unwrap(),
+            Some(Section::About)
+        );
         assert_eq!(section_for_page("index.html").unwrap(), None);
         assert!(section_for_page("updates/index.html").is_err());
     }
 
     #[test]
     fn marks_exactly_the_current_section() {
-        let html = header(&repo(), Some(Section::Cabinet)).unwrap();
+        let html = header(&repo(), Some(Section::About)).unwrap();
         assert_eq!(html.matches("aria-current").count(), 1);
-        assert!(html.contains("<a href=\"/cabinet/\" aria-current=\"page\">Cabinet</a>"));
+        assert!(html.contains("<a href=\"/about/\" aria-current=\"page\">About</a>"));
+        assert!(!header(&repo(), Some(Section::Cabinet)).unwrap().contains("aria-current"));
         assert!(!header(&repo(), None).unwrap().contains("aria-current"));
     }
 }
